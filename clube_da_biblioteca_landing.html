@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #FFF9F0;
+    color: #3a2e1e;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #FFE066 0%, #FF9F59 60%, #FF6FA8 100%);
+    padding: 60px 24px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: #fff;
+    color: #FF6FA8;
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  }
+  .hero h1 {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 7vw, 3.4rem);
+    line-height: 1.15;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    margin-bottom: 18px;
+  }
+  .hero h1 span { color: #3a2e1e; }
+  .hero p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.95);
+    max-width: 540px;
+    margin: 0 auto 30px;
+    line-height: 1.7;
+  }
+  .cta-btn {
+    display: inline-block;
+    background: #fff;
+    color: #FF6FA8;
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 14px 36px;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.16); }
+
+  .emoji-float {
+    font-size: 3rem;
+    display: block;
+    margin: 0 auto 12px;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* WAVE */
+  .wave { display: block; margin-top: -2px; }
+
+  /* SEÇÃO PAULO FREIRE */
+  .section { padding: 56px 24px; }
+  .section-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    text-align: center;
+    margin-bottom: 10px;
+    color: #3a2e1e;
+  }
+  .section-sub {
+    text-align: center;
+    color: #7a6044;
+    font-size: 1rem;
+    margin-bottom: 40px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+
+  /* FREIRE QUOTE CARD */
+  .quote-card {
+    background: linear-gradient(135deg, #E0F7FA, #B3E5FC);
+    border-radius: 24px;
+    padding: 36px 32px;
+    max-width: 620px;
+    margin: 0 auto 0;
+    text-align: center;
+    position: relative;
+  }
+  .quote-card .qmark {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 6rem;
+    line-height: 0.6;
+    color: #4DD0E1;
+    display: block;
+    margin-bottom: 16px;
+  }
+  .quote-card p {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #01579B;
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+  .quote-card .author {
+    font-size: 0.88rem;
+    color: #0277BD;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  /* PILARES */
+  .pillars-bg { background: #FFF3E0; }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .pilar-card {
+    border-radius: 20px;
+    padding: 28px 24px;
+    text-align: center;
+    transition: transform 0.2s;
+  }
+  .pilar-card:hover { transform: translateY(-4px); }
+  .pilar-card .icon { font-size: 2.8rem; margin-bottom: 14px; display: block; }
+  .pilar-card h3 {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+  }
+  .pilar-card p { font-size: 0.92rem; line-height: 1.65; }
+
+  .card-a { background: #FFE4E4; color: #7B1F1F; }
+  .card-a h3 { color: #C62828; }
+  .card-b { background: #E8F5E9; color: #1B5E20; }
+  .card-b h3 { color: #2E7D32; }
+  .card-c { background: #E8EAF6; color: #1A237E; }
+  .card-c h3 { color: #303F9F; }
+
+  /* COMO FUNCIONA */
+  .como-bg { background: #FAFFF4; }
+  .steps { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    background: #fff;
+    border-radius: 18px;
+    padding: 22px 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  .step-num {
+    min-width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .n1 { background: #FF9F59; }
+  .n2 { background: #FF6FA8; }
+  .n3 { background: #7C6FF7; }
+  .n4 { background: #39C5A0; }
+  .step-body h4 {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    color: #3a2e1e;
+    margin-bottom: 4px;
+  }
+  .step-body p { font-size: 0.9rem; color: #5c4a30; line-height: 1.6; }
+
+  /* ATIVIDADES */
+  .ativ-bg { background: #F3E5F5; }
+  .ativ-chips { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-width: 640px; margin: 0 auto; }
+  .chip {
+    background: #fff;
+    border-radius: 999px;
+    padding: 10px 22px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    color: #4a1775;
+    transition: transform 0.15s;
+  }
+  .chip:hover { transform: scale(1.05); }
+  .chip .ce { font-size: 1.3rem; }
+
+  /* CTA FINAL */
+  .cta-section {
+    background: linear-gradient(135deg, #7C6FF7, #FF6FA8);
+    padding: 70px 24px;
+    text-align: center;
+    color: #fff;
+  }
+  .cta-section h2 {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    margin-bottom: 14px;
+  }
+  .cta-section p { font-size: 1rem; margin-bottom: 30px; opacity: 0.93; line-height: 1.6; max-width: 420px; margin-left: auto; margin-right: auto; }
+  .cta-section .cta-btn { color: #7C6FF7; margin-bottom: 0; }
+
+  /* FOOTER */
+  footer {
+    background: #3a2e1e;
+    color: #d4bf9e;
+    text-align: center;
+    padding: 22px 16px;
+    font-size: 0.82rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="emoji-float">📚</span>
+  <div class="hero-badge">Clube da Biblioteca</div>
+  <h1>Ler é <span>descobrir</span><br>o mundo!</h1>
+  <p>Um espaço para você ler o que quiser, do jeito que preferir — sem nota, sem cobrança, só por prazer.</p>
+  <button class="cta-btn" onclick="document.getElementById('como').scrollIntoView({behavior:'smooth'})">Quero fazer parte →</button>
+</section>
+
+<svg class="wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 60" preserveAspectRatio="none" style="width:100%;display:block;background:#FFF9F0;">
+  <path fill="#FF9F59" fill-opacity="0.25" d="M0,30 C360,60 1080,0 1440,30 L1440,0 L0,0 Z"/>
+  <path fill="#FF6FA8" fill-opacity="0.2" d="M0,20 C480,50 960,0 1440,25 L1440,0 L0,0 Z"/>
+</svg>
+
+<!-- PAULO FREIRE -->
+<section class="section">
+  <p class="section-title">📖 Ler vai muito além das letras</p>
+  <p class="section-sub">O grande educador Paulo Freire dizia que, antes de ler palavras, a gente já faz uma "leitura do mundo". O que isso significa?</p>
+  <div class="quote-card">
+    <span class="qmark">"</span>
+    <p>Antes de ler a palavra "chuva", você já entendeu o que é chuva olhando pela janela. Ler é entender a realidade ao redor, não só juntar letras!</p>
+    <span class="author">— Inspirado em Paulo Freire</span>
+  </div>
+</section>
+
+<!-- PILARES -->
+<section class="section pillars-bg">
+  <p class="section-title">🌟 O que a leitura desenvolve em você?</p>
+  <p class="section-sub">Ler regularmente transforma quem você é — de verdade.</p>
+  <div class="cards-grid">
+    <div class="pilar-card card-a">
+      <span class="icon">🧠</span>
+      <h3>Senso crítico</h3>
+      <p>Você aprende a questionar, refletir e não aceitar tudo como verdade absoluta. Ninguém mais te engana fácil!</p>
+    </div>
+    <div class="pilar-card card-b">
+      <span class="icon">🦋</span>
+      <h3>Autonomia</h3>
+      <p>Você constrói seu próprio conhecimento e aprende a pensar por conta própria — sem depender só do que os outros dizem.</p>
+    </div>
+    <div class="pilar-card card-c">
+      <span class="icon">🌍</span>
+      <h3>Visão de mundo</h3>
+      <p>Cada livro abre uma janela para um lugar diferente, uma história nova, uma forma diferente de ver a vida.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como" class="section como-bg">
+  <p class="section-title">⚡ Como funciona o clube?</p>
+  <p class="section-sub">Simples, leve e totalmente no seu ritmo!</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num n1">1</div>
+      <div class="step-body">
+        <h4>Escolha o que quer ler 📕</h4>
+        <p>Romance, HQ, poesia, conto, crônica — o gênero é você quem decide. Sem lista obrigatória.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num n2">2</div>
+      <div class="step-body">
+        <h4>Leia no seu tempo 🕐</h4>
+        <p>Sem prazo, sem nota. A leitura aqui é um prazer, não uma tarefa para entregar amanhã.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num n3">3</div>
+      <div class="step-body">
+        <h4>Compartilhe no grupo 💬</h4>
+        <p>Troque opiniões, descubra outros pontos de vista e entenda por que cada um sentiu coisas diferentes lendo a mesma história.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num n4">4</div>
+      <div class="step-body">
+        <h4>Vá além dos livros 🎬</h4>
+        <p>O clube também tem filmes, músicas, teatro e encontros com escritores. A biblioteca vira um lugar vivo!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATIVIDADES -->
+<section class="section ativ-bg">
+  <p class="section-title">🎉 O que rolará no clube?</p>
+  <p class="section-sub">Muito mais do que ficar quieto com um livro!</p>
+  <div class="ativ-chips">
+    <div class="chip"><span class="ce">📖</span> Leitura livre</div>
+    <div class="chip"><span class="ce">🎥</span> Sessão de filmes</div>
+    <div class="chip"><span class="ce">🎵</span> Música e poesia</div>
+    <div class="chip"><span class="ce">🎭</span> Teatro</div>
+    <div class="chip"><span class="ce">✍️</span> Escrita criativa</div>
+    <div class="chip"><span class="ce">🗣️</span> Rodas de conversa</div>
+    <div class="chip"><span class="ce">👩‍💼</span> Autores convidados</div>
+    <div class="chip"><span class="ce">🤔</span> Debates sobre ideias</div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section">
+  <h2>Ler é um modo de existir 🚀</h2>
+  <p>Não estamos aqui para "estudar". Estamos aqui para construir quem somos — e entender o mundo ao redor.</p>
+  <button class="cta-btn">Quero participar! 📚</button>
+</section>
+
+<footer>
+  Clube da Biblioteca — Transformando a escola em um espaço de leitura e descoberta.
+</footer>
+
+</body>
+</html>
